@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SmartSwipe</string>
+    <string name="title_activity_main">SmartSwipe</string>
+    <string name="package_name">com.smartswipe.app</string>
+    <string name="custom_url_scheme">com.smartswipe.app</string>
+</resources>

@@ -1,0 +1,7 @@
+# Lightweight install for free hosts (no PyTorch, ~10x less memory).
+# Same model (all-MiniLM-L6-v2) via ONNX. Use this on Render / similar.
+fastapi>=0.115.2
+uvicorn>=0.32
+fastembed>=0.4
+numpy
+pymongo[srv]

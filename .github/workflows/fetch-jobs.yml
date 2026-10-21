@@ -1,0 +1,60 @@
+name: Fetch Jobs
+
+# Runs the job-collection pipeline automatically, so listings stay fresh
+# without anyone needing to run it by hand.
+#
+# Schedule note: this is set to once daily specifically because of SerpApi's
+# free tier (~100 searches/month). With 6 SerpApi queries per run, daily
+# (30 runs/month) uses ~180/month — still over budget on its own tier, so
+# either trim SERPAPI_QUERIES further in fetch-jobs.js, or accept that
+# SerpApi calls may occasionally fail once the monthly quota is hit (the
+# script logs a warning and continues with Greenhouse/Lever data either
+# way — it won't crash). Greenhouse/Lever fetching has no such limit.
+on:
+  schedule:
+    - cron: "0 3 */3 * *" # every 3rd day at 3am UTC (keeps SerpApi within its free quota)
+  workflow_dispatch: {} # lets you trigger it manually from the Actions tab too
+
+jobs:
+  fetch-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Run job collection script
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: smartswipe
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          # The script reads from .env.local by default; in CI we pass
+          # env vars directly instead, so write a temporary .env.local here.
+          echo "MONGODB_URI=$MONGODB_URI" > .env.local
+          echo "MONGODB_DB=$MONGODB_DB" >> .env.local
+          echo "SERPAPI_KEY=$SERPAPI_KEY" >> .env.local
+          node scripts/fetch-jobs.js
+
+      # Give every new job an embedding (a meaning vector) and store it in
+      # MongoDB, so the website can rank jobs instantly without waiting for any
+      # AI service. Uses the same model as the matching service.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Embed new jobs
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: smartswipe
+        run: |
+          pip install -r matching-service/requirements-light.txt
+          python scripts/embed_jobs.py

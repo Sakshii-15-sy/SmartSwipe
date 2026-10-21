@@ -1,0 +1,5 @@
+fastapi>=0.115.2
+uvicorn>=0.32
+sentence-transformers==3.2.1
+numpy==1.26.4
+pymongo[srv]

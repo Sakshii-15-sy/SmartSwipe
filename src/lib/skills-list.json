@@ -1,0 +1,20 @@
+{
+  "skills": [
+    "JavaScript", "TypeScript", "Python", "Java", "C++", "C#", "Rust", "Golang",
+    "Kotlin", "Swift", "PHP", "Ruby", "Scala", "MATLAB", "Bash",
+    "React", "Next.js", "Vue", "Angular", "Node.js", "Express.js", "Django",
+    "Flask", "FastAPI", "Spring Boot", "HTML", "CSS", "Tailwind CSS", "Sass",
+    "REST API", "GraphQL", "Microservices",
+    "SQL", "MongoDB", "PostgreSQL", "MySQL", "Redis", "Firebase", "Elasticsearch",
+    "Pandas", "NumPy", "Scikit-learn", "Excel", "Power BI", "Tableau", "Looker",
+    "Data Analysis", "Data Visualization", "Statistics", "A/B Testing", "ETL",
+    "Spark", "Hadoop", "Airflow", "Snowflake", "BigQuery", "dbt",
+    "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "PyTorch",
+    "TensorFlow", "LLM",
+    "AWS", "Azure", "GCP", "Docker", "Kubernetes", "CI/CD", "Terraform", "Linux",
+    "Git", "Jenkins",
+    "Android", "iOS", "Flutter", "React Native",
+    "Figma", "UI/UX", "Agile", "Scrum", "Jira", "Selenium"
+  ],
+  "caseSensitive": ["Excel", "Swift", "Spark", "Rust"]
+}
